@@ -45,14 +45,18 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # GHCR exige nombres en minúsculas (el usuario puede tener mayúsculas)
+      - name: Set lowercase image prefix
+        run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
       - name: Build and push backend image
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/backend:latest
-            ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+            ${{ env.IMAGE_PREFIX }}/backend:latest
+            ${{ env.IMAGE_PREFIX }}/backend:${{ github.sha }}
 
       - name: Build and push scanner image
         uses: docker/build-push-action@v6
@@ -60,5 +64,5 @@ jobs:
           context: ./scanner
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}/scanner:latest
-            ghcr.io/${{ github.repository }}/scanner:${{ github.sha }}
+            ${{ env.IMAGE_PREFIX }}/scanner:latest
+            ${{ env.IMAGE_PREFIX }}/scanner:${{ github.sha }}
