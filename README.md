@@ -4,7 +4,7 @@
 > discovers devices with nmap and reports them to a REST API, with full
 > CI/CD, containerization and SRE-style observability.
 
-![CI](https://github.com/TU_USUARIO/network-inventory/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/LuisCP88/network-inventory/actions/workflows/ci.yml/badge.svg)
 
 ## Architecture
 
