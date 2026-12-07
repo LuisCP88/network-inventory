@@ -10,6 +10,7 @@ venv/
 .env
 *.pem
 *.key
+*.log
 
 # Terraform
 .terraform/
