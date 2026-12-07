@@ -1,0 +1,5 @@
+# Copia este archivo a terraform.tfvars y pon tu IP publica real
+# (la puedes ver en https://ifconfig.me)
+home_ip_cidr = "85.50.10.20/32"
+
+# aws_region = "eu-south-2"  # opcional, ya es el valor por defecto
