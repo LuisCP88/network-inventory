@@ -14,6 +14,7 @@ class Device(Base):
     hostname = Column(String(255), nullable=True)
     open_ports = Column(JSON, default=list)
     status = Column(String(10), default="up")
+    subnet = Column(String(18), nullable=True, index=True)
     last_seen = Column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
