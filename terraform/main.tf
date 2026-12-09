@@ -97,6 +97,15 @@ resource "aws_security_group" "api" {
     cidr_blocks = [var.home_ip_cidr]
   }
 
+  # Dashboard de Grafana, solo desde tu IP
+  ingress {
+    description = "Grafana dashboard"
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = [var.home_ip_cidr]
+  }
+
   # Administracion: solo desde tu IP (hasta montar WireGuard)
   ingress {
     description = "SSH"

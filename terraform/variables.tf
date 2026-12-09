@@ -1,7 +1,7 @@
 variable "aws_region" {
-  description = "Region de AWS (eu-south-2 = Madrid, la mas cercana para Espana)"
+  description = "Region de AWS. eu-north-1 (Estocolmo): activada por defecto en cuentas nuevas. eu-south-2 (Madrid) es opt-in y requiere activacion manual en la consola."
   type        = string
-  default     = "eu-south-2"
+  default     = "eu-north-1"
 }
 
 variable "home_ip_cidr" {

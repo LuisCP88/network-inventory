@@ -10,7 +10,7 @@ rem Cargar variables del .env (API_KEY, etc.)
 for /f "usebackq eol=# tokens=1,2 delims==" %%A in ("..\.env") do set "%%A=%%B"
 
 set "PATH=C:\Program Files (x86)\Nmap;%PATH%"
-set "API_URL=http://localhost:8000"
+set "API_URL=http://13.61.174.72:8000"
 set "SCAN_SUBNET=192.168.1.0/24"
 set "NMAP_ARGS=-T4 -sV --top-ports 100"
 
