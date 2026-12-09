@@ -24,6 +24,7 @@ flowchart LR
     Prom -->|"scrapes /metrics"| API
     Graf --> Prom
     Graf -->|"alerts"| TG["Telegram"]
+    DB -->|"inventory table"| Graf
     GH["GitHub Actions"] -->|"build & push images"| GHCR["GHCR"]
     GHCR --> Cloud
 ```
@@ -34,8 +35,8 @@ flowchart LR
 | ----------- | ---------- | -------------------------------------------------- |
 | `backend/`  | FastAPI    | REST API + PostgreSQL + `/metrics` (Prometheus)    |
 | `scanner/`  | Python     | nmap agent running on the local network            |
-| `monitoring/` | Prometheus | Scrape config for API metrics                    |
-| `terraform/` | Terraform | AWS infra as code (VPC, EC2, SG, IAM) — weeks 7-8 |
+| `monitoring/` | Prometheus + Grafana | Metrics, alerts and PostgreSQL inventory dashboard |
+| `terraform/` | Terraform | AWS infra as code (VPC, EC2, SG, IAM) |
 | `.github/`  | Actions    | CI: tests → build → push images to GHCR            |
 
 ## Quickstart (local)
@@ -49,6 +50,9 @@ docker compose up --build
 - Metrics: http://localhost:8000/metrics
 - Prometheus: http://localhost:9090
 - Grafana: http://localhost:3000
+
+The Grafana dashboard combines Prometheus metrics with a PostgreSQL-backed
+**Device inventory** table (IP, MAC, hostname, status, open ports and last seen).
 
 Run the scanner against your local subnet:
 
@@ -69,7 +73,8 @@ API_URL=http://localhost:8000 API_KEY=change-me SCAN_SUBNET=192.168.1.0/24 pytho
 
 - [x] Project skeleton: API, scanner, Docker, CI
 - [ ] HomeLab base automated with Ansible
-- [ ] AWS deployment with Terraform
-- [ ] Prometheus + Grafana alerts to Telegram
+- [x] AWS deployment with Terraform
+- [x] Prometheus + Grafana alerts to Telegram
+- [x] PostgreSQL device inventory table in Grafana
 - [ ] ChatOps bot (status / logs / deploy)
 - [ ] k3s + Helm + ArgoCD (GitOps)

@@ -2,7 +2,7 @@
   "title": "Network Inventory - Overview",
   "uid": "network-inventory-overview",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": { "from": "now-1h", "to": "now" },
   "panels": [
@@ -141,6 +141,65 @@
         { "refId": "A", "expr": "sum by (status) (rate(http_requests_total{status=~\"4..|5..\"}[5m]))", "legendFormat": "{{status}}" }
       ],
       "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Device inventory",
+      "description": "Live inventory stored in PostgreSQL and reported by the on-premise nmap scanner.",
+      "gridPos": { "x": 0, "y": 19, "w": 24, "h": 11 },
+      "datasource": { "type": "grafana-postgres-datasource", "uid": "postgresql" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT ip AS \"IP\", COALESCE(mac, '—') AS \"MAC\", COALESCE(hostname, '—') AS \"Hostname\", status AS \"Status\", COALESCE((SELECT string_agg(CONCAT(p.item->>'port', '/', p.item->>'protocol', CASE WHEN COALESCE(p.item->>'service', '') <> '' THEN CONCAT(' (', p.item->>'service', ')') ELSE '' END), ', ' ORDER BY (p.item->>'port')::integer) FROM jsonb_array_elements(COALESCE(open_ports, '[]'::json)::jsonb) AS p(item)), '—') AS \"Open ports\", COALESCE(subnet, '—') AS \"Subnet\", last_seen AS \"Last seen\" FROM devices ORDER BY status DESC, ip::inet;"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": { "type": "auto" },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Status" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "up": { "text": "UP", "color": "green" },
+                      "down": { "text": "DOWN", "color": "red" }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": { "type": "color-text" }
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Last seen" },
+            "properties": [
+              { "id": "unit", "value": "dateTimeAsIso" }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": { "show": false }
+      }
     }
   ]
 }
