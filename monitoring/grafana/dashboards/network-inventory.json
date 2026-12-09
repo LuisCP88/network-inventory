@@ -148,7 +148,7 @@
       "title": "Device inventory",
       "description": "Live inventory stored in PostgreSQL and reported by the on-premise nmap scanner.",
       "gridPos": { "x": 0, "y": 19, "w": 24, "h": 11 },
-      "datasource": { "type": "grafana-postgres-datasource", "uid": "postgresql" },
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "postgresql" },
       "targets": [
         {
           "refId": "A",
