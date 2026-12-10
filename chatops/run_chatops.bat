@@ -15,4 +15,6 @@ if not defined AWS_CLI set "AWS_CLI=C:\Program Files\Amazon\AWSCLIV2\aws.exe"
 
 echo %DATE% %TIME% - Inicio ChatOps >> "%~dp0chatops.log"
 python bot.py >> "%~dp0chatops.log" 2>&1
+set "BOT_EXIT=%ERRORLEVEL%"
 echo %DATE% %TIME% - ChatOps detenido >> "%~dp0chatops.log"
+exit /b %BOT_EXIT%
