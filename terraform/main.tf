@@ -188,5 +188,11 @@ resource "aws_instance" "api" {
     chmod +x /usr/libexec/docker/cli-plugins/docker-compose
   EOF
 
+  # La AMI mas reciente solo se usa al crear la instancia. Ignorar sus cambios
+  # evita que una nueva version de Amazon Linux destruya y reemplace el servidor.
+  lifecycle {
+    ignore_changes = [ami]
+  }
+
   tags = { Name = "network-inventory-api" }
 }
